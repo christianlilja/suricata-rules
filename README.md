@@ -1,1 +1,1 @@
-# suricata-rules
+# suricata-rules - n8n dump
