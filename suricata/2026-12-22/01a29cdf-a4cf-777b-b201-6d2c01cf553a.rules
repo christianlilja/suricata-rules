@@ -1,0 +1,6 @@
+# Title: Vite dev server: JavaScript hidden in a module name, then a grab for .env and SSH keys (CVE-2026-140097)
+# Author: Ali AlEnezi
+# Source: https://detections.ai/detections/01a29cdf-a4cf-777b-b201-6d2c01cf553a
+
+alert http any any -> $HOME_NET any (msg:"Vite dev server: JavaScript hidden in a module name, then a grab for .env and SSH keys (CVE-2026-140097)"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/@id/__vite-"; pcre:"/\/@id\/__vite-(?:browser-external|optional-peer-dep):[\w@\/.:~+$-]*[^\w@\/.:~+$?&=#-]/"; reference:url,github.com/advisories/GHSA-p4f5-76q4-ffq7; classtype:attempted-admin; reference:cve,2026-140097; sid:9140097; rev:1; metadata: created_at 2026_12_22, affected_product Vite, attack_target Server, mitre_technique_id T1190, author Ali AlEnezi;)
+alert http any any -> $HOME_NET any (msg:"Vite dev server asked for keys or secrets through /@fs/"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/@fs/"; pcre:"/\/@fs\/.*(?:\/\.env(?:\.[\w-]+)?|\/\.npmrc|\/\.aws\/credentials|\/\.git-credentials|\/\.ssh\/id_\w+|\/etc\/(?:passwd|shadow))(?:$|[?#])/i"; classtype:attempted-recon; sid:9140098; rev:1; metadata:created_at 2026_12_22, affected_product Vite, attack_target Server, mitre_technique_id T1552.001;)

@@ -1,0 +1,6 @@
+# Title: FortiWeb hands out admin to anyone who sends this path or header (CVE-2026-142383)
+# Author: Ali AlEnezi
+# Source: https://detections.ai/detections/01a29cde-9d52-70ab-bb72-5f391338f1e8
+
+alert http any any -> $HOME_NET any (msg:"FortiWeb hands out admin to anyone who sends this path or header (CVE-2026-142383)"; flow:established,to_server; http.uri.raw; content:"/api/v2.0/"; startswith; nocase; content:"/cgi-bin/fwbcgi"; nocase; distance:0; pcre:"/^\/api\/v2\.0\/.*(?:\.\.|%2e%2e|\.%2e|%2e\.).*fwbcgi/i"; reference:url,fortiguard.fortinet.com/psirt/FG-IR-26-280; reference:url,lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild; classtype:attempted-admin; reference:cve,2026-142383; sid:9142383; rev:1; metadata: created_at 2026_12_22, affected_product FortiWeb, attack_target Server, mitre_technique_id T1190, author Ali AlEnezi;)
+alert http any any -> $HOME_NET any (msg:"FortiWeb Cgiinfo identity header sent by a client, forged admin (CVE-2026-142383)"; flow:established,to_server; http.header_names; content:"|0d 0a|Cgiinfo|0d 0a|"; nocase; reference:url,lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild; classtype:attempted-admin; sid:9142384; rev:1; metadata:created_at 2026_12_22, affected_product FortiWeb, attack_target Server, mitre_technique_id T1190;)
